@@ -3,7 +3,7 @@
  * Plugin Name:       DataCheck for CF7
  * Plugin URI:        https://github.com/webottomedia/datacheck
  * Description:       Controllo anti-spam per Contact Form 7. Aggiungi il tag [datacheck] al form per abilitarlo.
- * Version:           1.3.2
+ * Version:           1.3.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Alberto Cattani

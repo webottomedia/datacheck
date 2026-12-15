@@ -48,7 +48,7 @@ function datacheck_spam_source( $log ) {
 }
 
 // Colonna "Bloccato da"
-add_filter( 'manage_flamingo_inbound_posts_columns', function ( $columns ) {
+add_filter( 'manage_flamingo_page_flamingo_inbound_columns', function ( $columns ) {
 	if ( ! datacheck_is_flamingo_spam_view() ) {
 		return $columns;
 	}
