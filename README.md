@@ -9,6 +9,10 @@ Il tempo minimo (default 3 secondi) si può cambiare in `wp-config.php`:
 define( 'DATACHECK_MIN_SECONDS', 5 );
 ```
 
+## Svuota cache Cloudflare
+
+Se sul sito è attivo il plug-in [Cloudflare](https://wordpress.org/plugins/cloudflare/) collegato a un account, nella barra di amministrazione compare la voce **Svuota cache Cloudflare** (dentro il menu *Cache* di SpinupWP, se presente). Svuota tutta la cache della zona usando le credenziali del plug-in Cloudflare. Senza Cloudflare la voce non compare.
+
 ## Installazione
 
 Scarica `datacheck.zip` dall'ultima [release](https://github.com/webottomedia/datacheck/releases/latest) e caricalo da Plugin → Aggiungi nuovo → Carica plugin.

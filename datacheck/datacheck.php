@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       DataCheck for CF7
  * Plugin URI:        https://github.com/webottomedia/datacheck
- * Description:       Controllo anti-spam per Contact Form 7. Aggiungi il tag [datacheck] al form per abilitarlo.
- * Version:           1.3.4
+ * Description:       Controllo anti-spam per Contact Form 7. Aggiungi il tag [datacheck] al form per abilitarlo. Aggiunge anche il pulsante "Svuota cache Cloudflare" se il plug-in Cloudflare è collegato.
+ * Version:           1.4.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Alberto Cattani
@@ -42,6 +42,9 @@ $datacheck_updater->addResultFilter( function ( $info ) {
 if ( is_admin() ) {
 	require __DIR__ . '/flamingo-stats.php';
 }
+
+// Pulsante "Svuota cache Cloudflare" (solo se il plug-in Cloudflare è attivo e collegato)
+require __DIR__ . '/cloudflare-purge.php';
 
 // Tag [datacheck]: campo esca + campo tempo
 add_action( 'wpcf7_init', function () {
