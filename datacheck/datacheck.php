@@ -3,7 +3,7 @@
  * Plugin Name:       DataCheck for CF7
  * Plugin URI:        https://github.com/webottomedia/datacheck
  * Description:       Controllo anti-spam per Contact Form 7. Aggiungi il tag [datacheck] al form per abilitarlo. Aggiunge anche il pulsante "Svuota cache Cloudflare" se il plug-in Cloudflare è collegato.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Alberto Cattani
@@ -51,8 +51,10 @@ add_action( 'wpcf7_init', function () {
 	wpcf7_add_form_tag( 'datacheck', function () {
 		return '<span class="dc-field" aria-hidden="true">'
 			// Nome "appetibile" per i bot; gli attributi data-* dicono a 1Password, LastPass,
-			// Bitwarden e Dashlane di non compilarlo
-			. '<input type="text" name="website-url" value="" size="40" tabindex="-1" autocomplete="off"'
+			// Bitwarden e Dashlane di non compilarlo. readonly: Chrome ignora autocomplete="off"
+			// e compilava il campo agli utenti veri, ma i browser non compilano mai i campi in
+			// sola lettura (i bot che inviano i dati direttamente lo riempiono lo stesso)
+			. '<input type="text" name="website-url" value="" size="40" tabindex="-1" autocomplete="off" readonly'
 			. ' data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">'
 			. '<input type="hidden" name="dc-t" value="">'
 			. '</span>';
